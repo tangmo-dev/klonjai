@@ -923,7 +923,13 @@ const PETS={
  dog:{label:'หมาหูพับ',desc:'ดีใจทุกครั้งที่คุณกลับมาถึงห้อง',def:'ถั่วแระ',
   lines:['วู้ฟ! กลับมาแล้ว ดีใจจัง','วันนี้เก่งมากแล้วนะ','หางกระดิกให้แล้ว','อยู่ตรงนี้เสมอเลย','ไม่ว่าวันนี้เป็นยังไง ก็รักเท่าเดิม','ขอกอดหน่อยได้ไหม']},
  capy:{label:'คาปิบาร่าสายชิล',desc:'ไม่รีบ ไม่ร้อน ใจเย็นเหมือนน้ำในบ่อ',def:'โมจิ',
-  lines:['ชิล ๆ ไม่ต้องรีบ','อาบน้ำอุ่นแล้วค่อยคิดต่อ','โลกหมุนช้าลงได้นะ','ส้มบนหัวยังไม่ตกเลย','งานพรุ่งนี้ ให้พรุ่งนี้จัดการ','หายใจเข้า… ออก… ดีมาก']}
+  lines:['ชิล ๆ ไม่ต้องรีบ','อาบน้ำอุ่นแล้วค่อยคิดต่อ','โลกหมุนช้าลงได้นะ','ส้มบนหัวยังไม่ตกเลย','งานพรุ่งนี้ ให้พรุ่งนี้จัดการ','หายใจเข้า… ออก… ดีมาก']},
+ chick:{label:'ลูกไก่ตื่นเช้า',desc:'ตื่นมาพร้อมแดดอุ่น ชวนเริ่มวันช้า ๆ แบบไม่ต้องรีบ',def:'ไข่ดาว',
+  lines:['ปิ๊บ ๆ เช้านี้ค่อย ๆ เริ่มก็ได้นะ','แดดอุ่นแล้ว แต่ใจยังไม่ต้องรีบตื่นเต็มที่','เก็บเมล็ดเล็ก ๆ ทีละเม็ด ก็อิ่มได้เหมือนกัน','วันนี้ทำแค่พอดีก็เก่งแล้ว','ขนฟู ๆ ของเราอุ่นพอให้ซุกได้นะ','เสร็จงานแล้ว มานั่งตรงนี้ด้วยกัน']},
+ duck:{label:'เป็ดลอยตัวสบาย',desc:'ลอยไปเรื่อย ๆ ไม่เก็บเรื่องเล็ก ๆ มาใส่ใจ',def:'ปุยฝ้าย',
+  lines:['แก๊บ ๆ เรื่องเล็ก ๆ ปล่อยให้ลอยไปตามน้ำนะ','น้ำไหลผ่านขนเราแล้วก็ไหลต่อไป ใจก็เหมือนกัน','ลอยตัวเฉย ๆ สักพักก็ได้ ไม่ต้องว่ายตลอด','วันนี้ไม่ต้องแบกอะไรเพิ่มแล้วนะ','เท้าเล็ก ๆ ก็พาเรามาไกลได้','พักตรงนี้ น้ำนิ่งดี']},
+ hippo:{label:'ฮิปโปใจกว้าง',desc:'ตัวนุ่ม ๆ ใจกว้าง พร้อมรับความเหนื่อยของคุณทุกอย่าง',def:'ซาลาเปา',
+  lines:['ฮึ่ม ๆ ตัวหนัก ๆ แต่ใจเบานะ','หาวกว้าง ๆ สักที แล้วค่อยว่ากัน','พุงนุ่ม ๆ นี่ให้ซบได้เลย','เรื่องเยอะแค่ไหน เรามีที่ว่างให้เสมอ','แช่น้ำอุ่น ๆ แล้วปล่อยวางไปด้วยกันนะ','ไม่ต้องเก่งตลอดก็น่ารักนะ']}
 };
 /* คลังการ์ดพลังบวก แยกตามจุดที่แตะ (จุดละ 7 ประโยค) */
 const ZONES={
@@ -1004,6 +1010,35 @@ const petSVG=(t,hit)=>{
   <path d="M100 133v4M100 137q-5 5-10 2M100 137q5 5 10 2" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   <path d="M96 140q4 9 8 0z" fill="#e79b95"/>
   ${blush}${paws('#f6ecdd')}`}
+ if(t==='chick'){g=`<g class="eL" style="transform-origin:46px 128px"><path d="M45 116c-15 5-19 25-9 35 8 4 15-2 15-10z" fill="#f2c94c"/></g>
+  <g class="eR" style="transform-origin:154px 128px"><path d="M155 116c15 5 19 25 9 35-8 4-15-2-15-10z" fill="#f2c94c"/></g>
+  <path d="M91 70q-4-15 5-19 3 8 3 14 1-13 12-14 1 11-5 19z" fill="#e8776b"/>
+  <ellipse cx="100" cy="124" rx="62" ry="56" fill="#f8dc72"/>
+  <ellipse cx="80" cy="96" rx="26" ry="13" fill="#fff" opacity=".35"/>
+  <ellipse cx="100" cy="156" rx="34" ry="20" fill="#fdeeb0"/>
+  <g class="blink"><circle cx="78" cy="114" r="5.5" fill="${ink}"/><circle cx="122" cy="114" r="5.5" fill="${ink}"/><circle cx="80" cy="112" r="1.8" fill="#fff"/><circle cx="124" cy="112" r="1.8" fill="#fff"/></g>
+  <g class="happyeyes"><path d="M70 117q8-10 16 0M114 117q8-10 16 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+  <path d="M91 124h18l-9 11z" fill="#f0a14c"/><path d="M95 128h10" stroke="#d9822c" stroke-width="1.6" stroke-linecap="round"/>
+  ${blush}${paws('#f0a14c')}`}
+ if(t==='duck'){g=`<g class="eL" style="transform-origin:46px 128px"><path d="M45 116c-15 6-17 26-7 35 8 3 15-3 15-11z" fill="#efdfb4"/></g>
+  <g class="eR" style="transform-origin:154px 128px"><path d="M155 116c15 6 17 26 7 35-8 3-15-3-15-11z" fill="#efdfb4"/></g>
+  <path d="M100 70c-9-3-12-14-4-19 6 2 3 8 5 12 3-5 9-6 12-3-1 8-6 12-13 10z" fill="#fbf1d6"/>
+  <ellipse cx="100" cy="124" rx="62" ry="56" fill="#fbf1d6"/>
+  <ellipse cx="80" cy="96" rx="26" ry="13" fill="#fff" opacity=".55"/>
+  <g class="blink"><circle cx="78" cy="110" r="5.5" fill="${ink}"/><circle cx="122" cy="110" r="5.5" fill="${ink}"/><circle cx="80" cy="108" r="1.8" fill="#fff"/><circle cx="124" cy="108" r="1.8" fill="#fff"/></g>
+  <g class="happyeyes"><path d="M70 113q8-10 16 0M114 113q8-10 16 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+  <ellipse cx="100" cy="131" rx="21" ry="11" fill="#f5aa4b"/><path d="M82 131q18 7 36 0" stroke="#d98a2c" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="93" cy="127" r="1.5" fill="#d98a2c"/><circle cx="107" cy="127" r="1.5" fill="#d98a2c"/>
+  ${blush}${paws('#f5aa4b')}`}
+ if(t==='hippo'){g=`<circle class="eL" style="transform-origin:62px 86px" cx="60" cy="80" r="12" fill="#b3a6c4"/><circle cx="60" cy="80" r="6" fill="#e6c4cf"/>
+  <circle class="eR" style="transform-origin:138px 86px" cx="140" cy="80" r="12" fill="#b3a6c4"/><circle cx="140" cy="80" r="6" fill="#e6c4cf"/>
+  <ellipse cx="100" cy="126" rx="64" ry="54" fill="#c9bfd6"/>
+  <ellipse cx="78" cy="96" rx="26" ry="12" fill="#fff" opacity=".3"/>
+  <ellipse cx="100" cy="136" rx="34" ry="22" fill="#e6d6e2"/>
+  <ellipse cx="90" cy="130" rx="4" ry="3" fill="#8a7596"/><ellipse cx="110" cy="130" rx="4" ry="3" fill="#8a7596"/>
+  <path d="M91 145q9 6 18 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <g class="blink"><circle cx="76" cy="108" r="5.5" fill="${ink}"/><circle cx="124" cy="108" r="5.5" fill="${ink}"/><circle cx="78" cy="106" r="1.8" fill="#fff"/><circle cx="126" cy="106" r="1.8" fill="#fff"/></g>
+  <g class="happyeyes"><path d="M68 111q8-10 16 0M116 111q8-10 16 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+  ${blush}${paws('#b3a6c4')}`}
  if(t==='capy'){g=`<circle class="eL" style="transform-origin:62px 92px" cx="62" cy="78" r="10" fill="#a9825f"/><circle class="eR" style="transform-origin:138px 92px" cx="138" cy="78" r="10" fill="#a9825f"/>
   <rect x="34" y="72" width="132" height="110" rx="54" fill="#c9a37e"/>
   <ellipse cx="78" cy="96" rx="28" ry="12" fill="#fff" opacity=".22"/>
@@ -1020,7 +1055,7 @@ const petSVG=(t,hit)=>{
 
 /* ---------- Local Storage ---------- */
 const KEY='jaipocket_v1';
-const fresh=()=>({v:1,pet:null,names:{cat:PETS.cat.def,dog:PETS.dog.def,capy:PETS.capy.def},pats:0,tab:'home',since:new Date().toISOString().slice(0,10),favs:[],found:0});
+const fresh=()=>({v:1,pet:null,names:{cat:PETS.cat.def,dog:PETS.dog.def,capy:PETS.capy.def,chick:PETS.chick.def,duck:PETS.duck.def,hippo:PETS.hippo.def},pats:0,tab:'home',since:new Date().toISOString().slice(0,10),favs:[],found:0});
 let state=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)state=Object.assign(fresh(),s,{names:Object.assign(fresh().names,s.names)})}catch(e){}
 if(!Array.isArray(state.favs))state.favs=[];
@@ -1397,7 +1432,10 @@ const gemSVG=(L)=>{
 const EYES={
  cat:{p:[[79,118],[121,118]],fur:['#d6cabf','#d6cabf'],c:[12,8],r:6.5},
  dog:{p:[[80,114],[120,114]],fur:['#efe1cb','#e2cba9'],c:[8.5,8.5],r:6.5},
- capy:{p:[[70,105],[130,105]],fur:['#c9a37e','#c9a37e'],c:[11,5.5],r:5.4}
+ capy:{p:[[70,105],[130,105]],fur:['#c9a37e','#c9a37e'],c:[11,5.5],r:5.4},
+ chick:{p:[[78,114],[122,114]],fur:['#f8dc72','#f8dc72'],c:[8.5,8.5],r:6.2},
+ duck:{p:[[78,110],[122,110]],fur:['#fbf1d6','#fbf1d6'],c:[8.5,8.5],r:6.2},
+ hippo:{p:[[76,108],[124,108]],fur:['#c9bfd6','#c9bfd6'],c:[9,8.5],r:6.2}
 };
 const eyeArt=(t,pose)=>{
  const E=EYES[t];let s='';
@@ -1875,7 +1913,7 @@ const DRINKS={
   story:'',
   bless:'รออยู่ข้างโหลเสมอนะ วันไหนพร้อม ค่อยหย่อนก้อนใจลูกแรกลงมา ไม่ต้องรีบเลย'}
 };
-const PET_SIGN={cat:'เมี้ยว~',dog:'วู้ฟ!',capy:'ชิล ๆ นะ'};
+const PET_SIGN={cat:'เมี้ยว~',dog:'วู้ฟ!',capy:'ชิล ๆ นะ',chick:'ปิ๊บ ๆ',duck:'แก๊บ ๆ',hippo:'อู้ว~ กอดหน่อย'};
 const GLASS={
  tall:{o:'M54 58h92l-10 160a10 10 0 0 1-10 9H74a10 10 0 0 1-10-9z',i:'M60 64h80l-9.4 150a6 6 0 0 1-6 5.6H75.4a6 6 0 0 1-6-5.6z',t:84,b:220},
  latte:{o:'M48 86h104l-8 128a12 12 0 0 1-12 11H68a12 12 0 0 1-12-11z',i:'M54 92h92l-7.4 120a7 7 0 0 1-7 6.6H68.4a7 7 0 0 1-7-6.6z',t:108,b:219},
@@ -2334,7 +2372,8 @@ new MutationObserver(()=>{if($('envScrim').classList.contains('on'))short.hidden
 short.addEventListener('click',()=>{closeEnvelope();openBreath(60)});
 
 /* ---------- ตัวน้องในห้องสงบ: เพิ่มพุงกลม ตาพริ้ม และตายิ้ม ---------- */
-const BELLY={cat:['<path d="M70 116',160,17,'#ece5de'],dog:['<ellipse cx="100" cy="134"',164,15,'#faf2e6'],capy:['<rect x="64" y="110"',164,14,'#e8d0ae']};
+const BELLY={cat:['<path d="M70 116',160,17,'#ece5de'],dog:['<ellipse cx="100" cy="134"',164,15,'#faf2e6'],capy:['<rect x="64" y="110"',164,14,'#e8d0ae'],
+ chick:['<path d="M91 124h18l-9 11z"',162,16,'#fdeeb0'],duck:['<ellipse cx="100" cy="131" rx="21" ry="11"',162,16,'#fff8e8'],hippo:['<ellipse cx="100" cy="136" rx="34" ry="22"',166,13,'#e6d6e2']};
 function breathPet(t){
  const [mark,cy,ry,fill]=BELLY[t];
  let s=petSVG(t).replace(mark,`<ellipse class="bb-belly" cx="100" cy="${cy}" rx="31" ry="${ry}" fill="${fill}"/>`+mark);
@@ -2815,7 +2854,7 @@ async function drawManifest(sc,key){
  const PX=290,PY=270,S=2.5; /* 1 หน่วยของ viewBox = 2.5px */
  x.drawImage(petIm,PX,PY,500,500);
  x.drawImage(hugStar,PX+100*S-80,PY+166*S-80,160,160);
- const arm={cat:['#e6ddd4','#c4b6aa'],dog:['#f6ecdd','#d8bf9e'],capy:['#b8916d','#9a7552']}[pet];
+ const arm={cat:['#e6ddd4','#c4b6aa'],dog:['#f6ecdd','#d8bf9e'],capy:['#b8916d','#9a7552'],chick:['#f2c94c','#d1a830'],duck:['#efdfb4','#d9c58b'],hippo:['#c9bfd6','#a99bbd']}[pet];
  [[73,167,.5],[127,167,-.5]].forEach(([ax,ay,r])=>{
   x.beginPath();x.ellipse(PX+ax*S,PY+ay*S,14*S,8.5*S,r,0,Math.PI*2);
   x.fillStyle=arm[0];x.fill();x.lineWidth=4;x.strokeStyle=arm[1];x.stroke();
